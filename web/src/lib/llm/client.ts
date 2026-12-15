@@ -47,7 +47,12 @@ export async function chatJson(messages: ChatMessage[]): Promise<string> {
     if (err instanceof Error && err.name === "AbortError") {
       throw new LlmError("timeout", "LLM request timed out after 45s");
     }
-    throw new LlmError("http", err instanceof Error ? err.message : "LLM request failed");
+    const cause = (err as { cause?: { message?: string; code?: string } })?.cause;
+    const detail = cause?.message ?? cause?.code ?? "";
+    throw new LlmError(
+      "http",
+      `${err instanceof Error ? err.message : "LLM request failed"}${detail ? ` (${detail})` : ""}`,
+    );
   } finally {
     clearTimeout(timer);
   }
