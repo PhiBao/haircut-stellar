@@ -5,7 +5,9 @@
 Haircut is a risk oracle for tokenized real-world assets on Stellar. It publishes a **liquidation-adjusted value** and a **max LTV** for assets that have no market, stakes USDC on the number, and lets anyone challenge it. Lending contracts read the same attestation.
 
 **Live app:** https://haircut-stellar.vercel.app
+
 **Registry contract:** [`CDAHNMGVPWDK6I3HQ6KNQDQEGNVJEWHAKZ62CQ2NLYJVKW3G2UKVDGYG`](https://stellar.expert/explorer/testnet/contract/CDAHNMGVPWDK6I3HQ6KNQDQEGNVJEWHAKZ62CQ2NLYJVKW3G2UKVDGYG)
+
 **Pool contract:** [`CCPHEQ3SUGKDVEJHZ4MWROHSMIZD7F4QBNB5FAMYDKWJ2YB7TCI3EOHC`](https://stellar.expert/explorer/testnet/contract/CCPHEQ3SUGKDVEJHZ4MWROHSMIZD7F4QBNB5FAMYDKWJ2YB7TCI3EOHC)
 
 ## Try it in 60 seconds
