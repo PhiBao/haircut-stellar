@@ -24,3 +24,6 @@ contracts/target/
 .DS_Store
 *.log
 /tmp/
+
+# soroban test snapshots
+contracts/**/test_snapshots/
