@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["registry"]
+members = ["registry", "demo_pool"]
 
 [profile.release]
 opt-level = "z"

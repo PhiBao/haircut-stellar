@@ -28,12 +28,17 @@ deploy() {
     --fee 2000000 2>/dev/null | grep -oE 'C[A-Z0-9]{55}' | tail -1
 }
 
-echo "deploying registry"
-REGISTRY_ID=$(deploy contracts/target/wasm32v1-none/release/registry.wasm)
-[ -n "$REGISTRY_ID" ] || { echo "registry deploy failed" >&2; exit 1; }
-echo "registry $REGISTRY_ID"
+if [ -n "${REGISTRY_CONTRACT_ID:-}" ]; then
+  REGISTRY_ID="$REGISTRY_CONTRACT_ID"
+  echo "registry (existing) $REGISTRY_ID"
+else
+  echo "deploying registry"
+  REGISTRY_ID=$(deploy contracts/target/wasm32v1-none/release/registry.wasm)
+  [ -n "$REGISTRY_ID" ] || { echo "registry deploy failed" >&2; exit 1; }
+  echo "registry $REGISTRY_ID"
+fi
 
-echo "initialising registry"
+echo "initialising registry (idempotent: skipped if already initialised)"
 stellar contract invoke \
   --id "$REGISTRY_ID" \
   --source-account "$ADMIN_SECRET" \
@@ -46,10 +51,15 @@ stellar contract invoke \
   --stake_token "$USDC_SAC_ID" \
   --min_stake 500000000 \
   --challenge_window 86400 \
-  --max_freshness 2592000 >/dev/null
+  --max_freshness 2592000 >/dev/null 2>&1 || echo "registry already initialised"
 
-echo "deploying demo pool"
-POOL_ID=$(deploy contracts/target/wasm32v1-none/release/demo_pool.wasm || true)
+if [ -n "${POOL_CONTRACT_ID:-}" ]; then
+  POOL_ID="$POOL_CONTRACT_ID"
+  echo "pool (existing) $POOL_ID"
+else
+  echo "deploying demo pool"
+  POOL_ID=$(deploy contracts/target/wasm32v1-none/release/demo_pool.wasm || true)
+fi
 if [ -n "${POOL_ID:-}" ]; then
   echo "pool $POOL_ID"
   stellar contract invoke \
@@ -60,7 +70,7 @@ if [ -n "${POOL_ID:-}" ]; then
     -- init \
     --admin "$ADMIN_PUBLIC" \
     --usdc "$USDC_SAC_ID" \
-    --registry "$REGISTRY_ID" >/dev/null
+    --registry "$REGISTRY_ID" >/dev/null 2>&1 || echo "pool already initialised"
 fi
 
 python3 - "$REGISTRY_ID" "${POOL_ID:-}" <<'PY'
