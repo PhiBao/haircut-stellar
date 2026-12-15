@@ -28,9 +28,22 @@ const mono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000"),
   title: "Haircut — the risk oracle for tokenized assets",
   description:
     "We tell you what a tokenized asset is really worth when you have to sell it — and we stake money on the answer.",
+  openGraph: {
+    title: "Haircut — the risk oracle for tokenized assets",
+    description:
+      "Liquidation-adjusted value and max LTV for tokenized assets, staked and challengeable.",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Haircut — the risk oracle for tokenized assets",
+    description:
+      "Liquidation-adjusted value and max LTV for tokenized assets, staked and challengeable.",
+  },
 };
 
 function shortId(id: string) {
