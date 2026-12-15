@@ -152,6 +152,18 @@ export async function createRun(input: {
   return rows[0]!;
 }
 
+export async function findRunByPayloadHash(payloadHash: string): Promise<
+  (RunRow & { asset_name: string; asset_slug: string; sac_address: string }) | null
+> {
+  const sql = getDb();
+  const rows = await sql<(RunRow & { asset_name: string; asset_slug: string; sac_address: string })[]>`
+    select r.*, s.name as asset_name, s.slug as asset_slug, s.sac_address
+    from underwriting_runs r join assets s on s.id = r.asset_id
+    where r.payload_hash = ${payloadHash} limit 1
+  `;
+  return rows[0] ?? null;
+}
+
 export async function getRun(id: string): Promise<RunRow | null> {
   const sql = getDb();
   const rows = await sql<RunRow[]>`select * from underwriting_runs where id = ${id} limit 1`;

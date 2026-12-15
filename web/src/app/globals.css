@@ -691,3 +691,26 @@ a {
     padding: 2px 0;
   }
 }
+
+/* ---------- states ---------- */
+
+.skeleton-line {
+  height: 12px;
+  background: var(--color-rule);
+  opacity: 0.6;
+}
+
+@media print {
+  .nav,
+  .statusbar,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+  }
+  .sheet {
+    border-color: #999;
+  }
+}
