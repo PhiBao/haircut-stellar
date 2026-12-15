@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" width="1200" height="660" role="img" aria-label="Haircut architecture: issuer documents are encrypted and read by the underwriting engine, which writes a memo and stakes an attestation in the registry; a lending pool reads the registry; a challenger can dispute and a resolver settles.">
+  <rect width="1200" height="660" fill="#F6F2EA"/>
+  <text x="48" y="56" font-family="Georgia, serif" font-size="26" fill="#16130F">Haircut — architecture</text>
+  <text x="48" y="80" font-family="monospace" font-size="11" letter-spacing="1.5" fill="#6B6357">TESTNET · SOROBAN · ONE RISK LAYER</text>
+  <line x1="48" y1="96" x2="1152" y2="96" stroke="#B9AF9C"/>
+
+  <!-- app boundary -->
+  <rect x="40" y="120" width="560" height="470" fill="none" stroke="#D9D2C4" stroke-dasharray="6 5"/>
+  <text x="56" y="144" font-family="monospace" font-size="11" letter-spacing="1.5" fill="#6B6357">NEXT.JS APP (SERVER)</text>
+
+  <!-- issuer -->
+  <rect x="72" y="168" width="200" height="86" fill="#FFFDF8" stroke="#B9AF9C"/>
+  <text x="88" y="196" font-family="Georgia, serif" font-size="18" fill="#16130F">Issuer</text>
+  <text x="88" y="218" font-family="monospace" font-size="11" fill="#4A443C">asset + offering docs</text>
+  <text x="88" y="236" font-family="monospace" font-size="11" fill="#4A443C">freeze · clawback · terms</text>
+
+  <!-- documents -->
+  <rect x="72" y="300" width="200" height="86" fill="#FFFDF8" stroke="#B9AF9C"/>
+  <text x="88" y="328" font-family="Georgia, serif" font-size="18" fill="#16130F">Documents</text>
+  <text x="88" y="350" font-family="monospace" font-size="11" fill="#4A443C">AES-256-GCM at rest</text>
+  <text x="88" y="368" font-family="monospace" font-size="11" fill="#B23A1B">never published</text>
+
+  <!-- engine -->
+  <rect x="320" y="222" width="250" height="120" fill="#FFFDF8" stroke="#B9AF9C"/>
+  <text x="336" y="250" font-family="Georgia, serif" font-size="18" fill="#16130F">Underwriting engine</text>
+  <text x="336" y="272" font-family="monospace" font-size="11" fill="#4A443C">LLM reads the terms</text>
+  <text x="336" y="290" font-family="monospace" font-size="11" fill="#4A443C">on-chain issuer facts</text>
+  <text x="336" y="308" font-family="monospace" font-size="11" fill="#4A443C">deterministic clamps</text>
+  <text x="336" y="326" font-family="monospace" font-size="11" fill="#B23A1B">haircut · max LTV · hash</text>
+
+  <!-- memo -->
+  <rect x="72" y="452" width="200" height="100" fill="#FFFDF8" stroke="#B9AF9C"/>
+  <text x="88" y="480" font-family="Georgia, serif" font-size="18" fill="#16130F">Memo</text>
+  <text x="88" y="502" font-family="monospace" font-size="11" fill="#4A443C">NAV → liquidation value</text>
+  <text x="88" y="520" font-family="monospace" font-size="11" fill="#4A443C">risk factors · rationale</text>
+  <text x="88" y="538" font-family="monospace" font-size="11" fill="#4A443C">payload hash</text>
+
+  <!-- arrows in app -->
+  <line x1="272" y1="211" x2="320" y2="250" stroke="#16130F" marker-end="url(#arrow)"/>
+  <line x1="272" y1="343" x2="320" y2="300" stroke="#16130F" marker-end="url(#arrow)"/>
+  <line x1="445" y1="342" x2="272" y2="470" stroke="#16130F" marker-end="url(#arrow)"/>
+
+  <!-- chain boundary -->
+  <rect x="640" y="120" width="512" height="470" fill="none" stroke="#D9D2C4" stroke-dasharray="6 5"/>
+  <text x="656" y="144" font-family="monospace" font-size="11" letter-spacing="1.5" fill="#6B6357">STELLAR TESTNET</text>
+
+  <!-- registry -->
+  <rect x="680" y="176" width="240" height="150" fill="#FFFDF8" stroke="#16130F" stroke-width="2"/>
+  <text x="696" y="204" font-family="Georgia, serif" font-size="18" fill="#16130F">Registry contract</text>
+  <text x="696" y="228" font-family="monospace" font-size="11" fill="#4A443C">attest · stake</text>
+  <text x="696" y="246" font-family="monospace" font-size="11" fill="#4A443C">dispute · bond</text>
+  <text x="696" y="264" font-family="monospace" font-size="11" fill="#4A443C">resolve · slash</text>
+  <text x="696" y="282" font-family="monospace" font-size="11" fill="#4A443C">reputation · freshness</text>
+  <text x="696" y="306" font-family="monospace" font-size="11" fill="#B23A1B">get_lending_params()</text>
+
+  <!-- pool -->
+  <rect x="680" y="400" width="240" height="120" fill="#FFFDF8" stroke="#B9AF9C"/>
+  <text x="696" y="428" font-family="Georgia, serif" font-size="18" fill="#16130F">Demo pool</text>
+  <text x="696" y="450" font-family="monospace" font-size="11" fill="#4A443C">collateral · borrow</text>
+  <text x="696" y="468" font-family="monospace" font-size="11" fill="#4A443C">repay · withdraw</text>
+  <text x="696" y="486" font-family="monospace" font-size="11" fill="#B23A1B">fails closed on stale</text>
+
+  <!-- challenger / resolver -->
+  <rect x="968" y="176" width="160" height="86" fill="#FFFDF8" stroke="#B9AF9C"/>
+  <text x="984" y="204" font-family="Georgia, serif" font-size="17" fill="#16130F">Challenger</text>
+  <text x="984" y="226" font-family="monospace" font-size="11" fill="#4A443C">posts a bond</text>
+  <text x="984" y="244" font-family="monospace" font-size="11" fill="#4A443C">with evidence</text>
+
+  <rect x="968" y="300" width="160" height="86" fill="#FFFDF8" stroke="#B9AF9C"/>
+  <text x="984" y="328" font-family="Georgia, serif" font-size="17" fill="#16130F">Resolver</text>
+  <text x="984" y="350" font-family="monospace" font-size="11" fill="#4A443C">uphold or slash</text>
+  <text x="984" y="368" font-family="monospace" font-size="11" fill="#B23A1B">50 / 50 split</text>
+
+  <!-- arrows chain -->
+  <line x1="600" y1="250" x2="680" y2="250" stroke="#B23A1B" stroke-width="2" marker-end="url(#arrowSignal)"/>
+  <text x="602" y="240" font-family="monospace" font-size="10" fill="#B23A1B">attest + stake</text>
+  <line x1="800" y1="326" x2="800" y2="400" stroke="#16130F" marker-end="url(#arrow)"/>
+  <text x="810" y="368" font-family="monospace" font-size="10" fill="#4A443C">reads params</text>
+  <line x1="968" y1="219" x2="920" y2="219" stroke="#16130F" marker-end="url(#arrow)"/>
+  <line x1="1048" y1="262" x2="1048" y2="300" stroke="#16130F" marker-end="url(#arrow)"/>
+  <line x1="968" y1="343" x2="920" y2="300" stroke="#16130F" marker-end="url(#arrow)"/>
+
+  <!-- footer note -->
+  <line x1="48" y1="620" x2="1152" y2="620" stroke="#D9D2C4"/>
+  <text x="48" y="640" font-family="monospace" font-size="11" fill="#6B6357">The model proposes, the code bounds, the stake enforces. Source documents never leave the server.</text>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#16130F"/>
+    </marker>
+    <marker id="arrowSignal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#B23A1B"/>
+    </marker>
+  </defs>
+</svg>

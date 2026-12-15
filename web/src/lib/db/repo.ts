@@ -214,6 +214,14 @@ export async function getAttestation(id: number): Promise<AttestationRow | null>
   return row ? { ...row, id: Number(row.id) } : null;
 }
 
+export async function getAttestationSafe(id: number): Promise<AttestationRow | null> {
+  try {
+    return await getAttestation(id);
+  } catch {
+    return null;
+  }
+}
+
 export async function listAttestations(): Promise<AttestationRow[]> {
   const sql = getDb();
   return sql<AttestationRow[]>`select * from attestations order by created_at desc limit 50`;

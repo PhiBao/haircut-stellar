@@ -5,7 +5,7 @@
   --color-surface: #fffdf8;
   --color-ink: #16130f;
   --color-ink-2: #4a443c;
-  --color-ink-3: #7a7266;
+  --color-ink-3: #6b6357;
   --color-rule: #d9d2c4;
   --color-rule-strong: #b9af9c;
   --color-signal: #b23a1b;
@@ -306,7 +306,7 @@ a {
   background: var(--color-paper);
   color: var(--color-ink);
   border-radius: 2px;
-  padding: 9px 14px;
+  padding: 10px 16px;
   font-family: var(--font-mono);
   font-size: 12px;
   letter-spacing: 0.06em;
@@ -354,6 +354,7 @@ a {
 
 .facts {
   width: 100%;
+  max-width: 640px;
   border-collapse: collapse;
 }
 
@@ -712,5 +713,31 @@ a {
   }
   .sheet {
     border-color: #999;
+  }
+}
+
+/* ---------- landing ---------- */
+
+.how {
+  display: grid;
+  gap: 0;
+}
+
+.how-row {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: 24px;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--color-rule);
+}
+
+.how-row:first-child {
+  border-top: 1px solid var(--color-rule);
+}
+
+@media (max-width: 640px) {
+  .how-row {
+    grid-template-columns: 40px 1fr;
+    gap: 12px;
   }
 }

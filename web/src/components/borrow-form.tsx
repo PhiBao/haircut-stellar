@@ -82,7 +82,7 @@ export function BorrowForm({
               <td className="mono">{formatUnits(walletCollateral)}</td>
             </tr>
             <tr>
-              <th scope="row">Wallet tUSDC</th>
+              <th scope="row">Wallet test USDC</th>
               <td className="mono">{formatUsd(walletUsdc)}</td>
             </tr>
           </tbody>
