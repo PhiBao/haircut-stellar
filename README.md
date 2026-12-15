@@ -17,3 +17,12 @@ pnpm dev
 ```
 
 Health: `GET /api/health`.
+
+## Deployment
+
+- App: Vercel project `haircut-stellar` (root directory `web`), production alias
+  **https://haircut-stellar.vercel.app**.
+- Health: https://haircut-stellar.vercel.app/api/health
+- Deploy: `cd web && vercel --prod`
+- Env: set the names from `.env.example` in the Vercel project (values never committed).
+- `scripts/check-env.mjs` lists which env names are missing from the current shell.
