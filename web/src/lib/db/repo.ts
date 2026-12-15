@@ -27,6 +27,7 @@ export type RunRow = {
   payload: unknown;
   payload_hash: string;
   model: string | null;
+  capability: string;
   created_at: Date;
 };
 
@@ -142,9 +143,10 @@ export async function createRun(input: {
   model: string | null;
 }): Promise<RunRow> {
   const sql = getDb();
+  const capability = crypto.randomUUID();
   const rows = await sql<RunRow[]>`
-    insert into underwriting_runs (asset_id, status, payload, payload_hash, model)
-    values (${input.assetId}, 'draft', ${sql.json(input.payload as never)}, ${input.payloadHash}, ${input.model})
+    insert into underwriting_runs (asset_id, status, payload, payload_hash, model, capability)
+    values (${input.assetId}, 'draft', ${sql.json(input.payload as never)}, ${input.payloadHash}, ${input.model}, ${capability})
     returning *
   `;
   return rows[0]!;
@@ -205,6 +207,24 @@ export async function listAttestations(): Promise<AttestationRow[]> {
   return sql<AttestationRow[]>`select * from attestations order by created_at desc limit 50`;
 }
 
+export type AttestationWithAsset = AttestationRow & {
+  asset_name: string;
+  asset_slug: string;
+  sac_address: string;
+};
+
+export async function listAttestationsWithAssets(): Promise<AttestationWithAsset[]> {
+  const sql = getDb();
+  const rows = await sql<AttestationWithAsset[]>`
+    select a.id, a.asset_id, a.run_id, a.underwriter, a.stake_amount, a.tx_hash, a.ledger,
+           a.expires_at, a.status, a.created_at,
+           s.name as asset_name, s.slug as asset_slug, s.sac_address
+    from attestations a join assets s on s.id = a.asset_id
+    order by a.created_at desc limit 50
+  `;
+  return rows.map((r) => ({ ...r, id: Number(r.id) }));
+}
+
 export async function createDispute(input: {
   id: number;
   attestationId: number;
@@ -223,6 +243,15 @@ export async function createDispute(input: {
   `;
   const row = rows[0]!;
   return { ...row, id: Number(row.id) };
+}
+
+export async function getDisputeByAttestation(attestationId: number): Promise<DisputeRow | null> {
+  const sql = getDb();
+  const rows = await sql<DisputeRow[]>`
+    select * from disputes where attestation_id = ${attestationId} order by created_at desc limit 1
+  `;
+  const row = rows[0];
+  return row ? { ...row, id: Number(row.id) } : null;
 }
 
 export async function getDispute(id: number): Promise<DisputeRow | null> {

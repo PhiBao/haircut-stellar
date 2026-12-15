@@ -90,6 +90,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
     return NextResponse.json({
       mode: "live",
       runId: run.id,
+      publishToken: run.capability,
       report: result.report,
       payloadHash: result.payloadHash,
       model: result.model,

@@ -14,7 +14,7 @@ function readEnv(): Record<string, string> {
   const out: Record<string, string> = {};
   for (const line of readFileSync(ENV_PATH, "utf8").split("\n")) {
     const m = line.match(/^([A-Z0-9_]+)=(.*)$/);
-    if (m && m[1]) out[m[1]] = m[2];
+    if (m && m[1]) out[m[1]] = m[2] ?? "";
   }
   return out;
 }

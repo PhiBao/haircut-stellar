@@ -9,7 +9,11 @@ export type AttestResult = { txHash: string; attestationId: number; ledger?: num
 
 const CONFIDENCE: Record<RawReport["confidence"], number> = { low: 0, medium: 1, high: 2 };
 
-export async function attestRun(assetId: string, runId?: string): Promise<AttestResult> {
+export async function attestRun(
+  assetId: string,
+  runId?: string,
+  opts: { capability?: string; allowAdmin?: boolean } = {},
+): Promise<AttestResult> {
   const cfg = getConfig();
   const asset = await getAssetById(assetId);
   if (!asset) throw new Error("asset not found");
@@ -17,6 +21,9 @@ export async function attestRun(assetId: string, runId?: string): Promise<Attest
   const run = runId ? await getRun(runId) : await latestRun(assetId);
   if (!run) throw new Error("no underwriting run found");
   if (run.status === "attested") throw new Error("this run is already attested");
+  if (!opts.allowAdmin && (!opts.capability || opts.capability !== run.capability)) {
+    throw new Error("missing or invalid publish capability for this run");
+  }
 
   const payload = run.payload as ReportPayload;
   const report = payload.output;

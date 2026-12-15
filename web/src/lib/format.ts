@@ -15,13 +15,13 @@ export function formatBps(bps: number): string {
   return `${(bps / 100).toFixed(1)}%`;
 }
 
-export function formatDate(unixSeconds: bigint | number): string {
-  const ms = Number(unixSeconds) * 1000;
+export function formatDate(value: bigint | number | Date): string {
+  const ms = value instanceof Date ? value.getTime() : Number(value) * 1000;
   return new Date(ms).toISOString().slice(0, 10);
 }
 
-export function formatDateTime(unixSeconds: bigint | number): string {
-  const ms = Number(unixSeconds) * 1000;
+export function formatDateTime(value: bigint | number | Date): string {
+  const ms = value instanceof Date ? value.getTime() : Number(value) * 1000;
   return new Date(ms).toISOString().replace("T", " ").slice(0, 16) + "Z";
 }
 

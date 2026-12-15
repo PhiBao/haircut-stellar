@@ -603,3 +603,91 @@ a {
   color: var(--color-ink-2);
   max-width: 62ch;
 }
+
+/* ---------- forms ---------- */
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+.filedrop {
+  border: 1px dashed var(--color-rule-strong);
+  background: var(--color-surface);
+  padding: 28px 20px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.filedrop--over {
+  border-color: var(--color-ink);
+}
+
+.filelist {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 0;
+}
+
+.filelist li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-top: 1px solid var(--color-rule);
+  font-size: 14px;
+}
+
+/* ---------- registry ---------- */
+
+.filters {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.registry {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.registry th {
+  text-align: left;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--color-ink-3);
+  font-weight: 400;
+  padding: 10px 12px 10px 0;
+  border-bottom: 1px solid var(--color-rule-strong);
+}
+
+.registry td {
+  padding: 12px 12px 12px 0;
+  border-bottom: 1px solid var(--color-rule);
+  vertical-align: middle;
+}
+
+.registry td.mono {
+  font-size: 13px;
+}
+
+@media (max-width: 720px) {
+  .registry thead {
+    display: none;
+  }
+  .registry tr {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--color-rule);
+  }
+  .registry td {
+    border: 0;
+    padding: 2px 0;
+  }
+}

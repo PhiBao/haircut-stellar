@@ -19,7 +19,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
   }
 
   try {
-    const result = await attestRun(id, body.runId);
+    const result = await attestRun(id, body.runId, { allowAdmin: true });
     return NextResponse.json(result);
   } catch (err) {
     return NextResponse.json(

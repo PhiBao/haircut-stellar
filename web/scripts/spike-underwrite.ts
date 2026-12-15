@@ -6,7 +6,8 @@
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { resolve } from "node:path";
 import { SYSTEM_PROMPT, buildUserPrompt, type AssetFactsForPrompt } from "../src/lib/llm/prompt";
-import { applyClamps, parseReportJson, type RawReport } from "../src/lib/llm/schema";
+import { parseReportJson, type RawReport } from "../src/lib/llm/schema";
+import { applyClamps } from "../src/lib/underwriting/clamp";
 
 function loadEnv() {
   if (process.env.NEAR_AI_API_KEY && process.env.LLM_API_KEY) return;

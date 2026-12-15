@@ -16,6 +16,7 @@ import {
   Networks,
   Operation,
   TransactionBuilder,
+  xdr,
 } from "@stellar/stellar-sdk";
 
 const ENV_PATH = resolve(process.cwd(), ".env.local");
@@ -27,7 +28,7 @@ function readEnv(): Record<string, string> {
   if (!existsSync(ENV_PATH)) return out;
   for (const line of readFileSync(ENV_PATH, "utf8").split("\n")) {
     const m = line.match(/^([A-Z0-9_]+)=(.*)$/);
-    if (m && m[1]) out[m[1]] = m[2];
+    if (m && m[1]) out[m[1]] = m[2] ?? "";
   }
   return out;
 }
@@ -39,7 +40,7 @@ function writeEnv(env: Record<string, string>) {
   writeFileSync(ENV_PATH, lines.join("\n") + "\n", { mode: 0o600 });
 }
 
-async function submitMany(source: Keypair, ops: Operation[]) {
+async function submitMany(source: Keypair, ops: xdr.Operation[]) {
   const account = await server.loadAccount(source.publicKey());
   const builder = new TransactionBuilder(account, {
     fee: "1000000",

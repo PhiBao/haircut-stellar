@@ -31,3 +31,14 @@ Pool explorer: https://stellar.expert/explorer/testnet/contract/CCPHEQ3SUGKDVEJH
 ### Spike result: permissioned classic asset
 
 A classic asset with `AUTH_REQUIRED` cannot be transferred to a contract without issuer-side support; the SAC rejected the deposit. We cleared `AUTH_REQUIRED` and kept `AUTH_REVOCABLE | AUTH_CLAWBACK_ENABLED`. The issuer can still freeze and claw back — the exact control that makes liquidation risky — and the pool can hold the asset. The SEP-41 fallback (T08F) is therefore not needed, but the limitation is documented in the README.
+
+## Dispute and slash evidence
+
+| Step | Evidence |
+|---|---|
+| Challenge on attestation #2 (bond 100 tUSDC) | https://stellar.expert/explorer/testnet/tx/fdf0fb2617cb5881e713f47ef124fc562d1175243702182983a2e6f812e7cc53 |
+| Challenge rejected (attestation upheld) | https://stellar.expert/explorer/testnet/tx/3356db36dcf316538c1715e3dbb38f333759f7c1295f430bb42cf0f5d7e81c7e |
+| Attestation #3 on tUSDC | https://stellar.expert/explorer/testnet/tx/490c072170d6bbfc76bfb9724cf28ce009efb68be31f0fc745a3ddbb42215f93 |
+| Challenge on #3 | https://stellar.expert/explorer/testnet/tx/782b9786580a4872daf8e9988ea3425351d79bedd2829a5071dbd0190905486a |
+| Challenge upheld → stake slashed | https://stellar.expert/explorer/testnet/tx/cd7cde00ed628497ab692447e19438e8928a0f7af3f85611c076f25fcb45fea8 |
+| Reputation after slash | attestations 3 · disputes 2 · losses 1 · stake locked 100 tUSDC |
