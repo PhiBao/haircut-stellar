@@ -19,6 +19,7 @@ const envSchema = z.object({
   ISSUER_SECRET: z.string().default(""),
   DEMO_USER_PUBLIC: z.string().default(""),
   DEMO_USER_SECRET: z.string().default(""),
+  ADMIN_PUBLIC: z.string().default(""),
   ADMIN_TOKEN: z.string().default(""),
   DOC_ENCRYPTION_KEY: z.string().default(""),
   DEMO_MODE: z.string().default("true"),
