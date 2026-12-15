@@ -140,4 +140,18 @@ Model: `openai/gpt-5.4-mini`
 
 ## Judgement
 
-_Filled in by the builder after reviewing the outputs._
+**Pass.** The engine produced conservative, differentiated and explainable numbers, and the ordering is correct: the freely transferable wrapper (deJAAA-like) earns a 65% advance rate, the permissioned funds with issuer freeze/clawback (BENJI-like, eurSAFO-like) are held to 38% and 50%.
+
+What is credible:
+- Every rationale names the specific mechanism behind the number (approval-gated transfers, freeze/clawback, monthly redemption with a 10% gate, holder concentration, no observed volume).
+- Risk factors are specific and correctly coded, not generic.
+- Haircuts sit inside the calibration prior (500–2500 bps for restricted/illiquid, plus wrapper risk).
+- The model distinguishes a wrapper with no direct fund claim from a direct fund interest.
+
+What is weak and must be disclosed:
+- The documents are synthetic excerpts, not the funds' actual filings; the numbers are illustrative.
+- LTV is still model-chosen (bounded by deterministic clamps). It is responsive, but it is a judgment, not a formula.
+- Confidence is `medium` everywhere because the excerpts are thin; real filings should lift this.
+- A 12% haircut on a T-bill fund is severe. It is defensible given one authorised holder and zero transfer volume, but it shows the model is sensitive to on-chain concentration — which is the intent.
+
+Decision: proceed with the full product; no narrowing to receivables is needed. The remaining validation is external: show a report to a lending team and record the reaction (T30 / `VALIDATION.md`).
