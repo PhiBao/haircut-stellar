@@ -1,0 +1,18 @@
+{
+  "name": "haircut",
+  "private": true,
+  "packageManager": "pnpm@11.1.1",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "pnpm --dir web dev",
+    "build": "pnpm --dir web build",
+    "start": "pnpm --dir web start",
+    "lint": "pnpm --dir web lint",
+    "test": "pnpm --dir web test",
+    "db:migrate": "pnpm --dir web exec tsx scripts/migrate.ts",
+    "seed": "pnpm --dir web exec tsx scripts/seed-demo.ts",
+    "spike": "pnpm --dir web exec tsx scripts/spike-underwrite.ts"
+  }
+}

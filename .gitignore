@@ -1,0 +1,26 @@
+node_modules/
+.next/
+out/
+dist/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+# env
+.env
+.env.*
+!.env.example
+.env.local
+
+# rust
+target/
+contracts/target/
+*.wasm
+
+# deploy
+.vercel
+
+# misc
+.DS_Store
+*.log
+/tmp/
