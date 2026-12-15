@@ -87,4 +87,3 @@ export async function submitSignedXdr(xdr: string): Promise<{ hash: string; ledg
   throw new Error(`transaction not confirmed: ${sent.hash}`);
 }
 
-export type { rpc };

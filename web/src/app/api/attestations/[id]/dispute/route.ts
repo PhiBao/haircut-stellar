@@ -3,12 +3,18 @@ import { getAttestation, getAssetById, createDispute, getDispute } from "@/lib/d
 import { sha256Hex } from "@/lib/crypto/hash";
 import { disputeOnChain } from "@/lib/chain/dispute";
 import { getConfig } from "@/lib/config";
+import { clientKey, rateLimit } from "@/lib/rate-limit";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
 export const maxDuration = 90;
 
 export async function POST(req: Request, { params }: { params: Promise<{ id: string }> }) {
+  const limit = rateLimit(`dispute:${clientKey(req)}`, 5, 60 * 60 * 1000);
+  if (!limit.ok) {
+    return NextResponse.json({ error: "too many challenges", retryAfter: limit.retryAfter }, { status: 429 });
+  }
+
   const { id } = await params;
   const attestationId = Number(id);
   if (!Number.isFinite(attestationId)) {

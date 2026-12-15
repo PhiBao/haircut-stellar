@@ -1,6 +1,10 @@
 import { afterAll, describe, expect, it } from "vitest";
 
-process.loadEnvFile(new URL("../../../.env.local", import.meta.url).pathname);
+try {
+  process.loadEnvFile(new URL("../../../.env.local", import.meta.url).pathname);
+} catch {
+  // CI provides DATABASE_URL directly
+}
 
 const {
   createAsset,
@@ -34,7 +38,7 @@ afterAll(async () => {
   await closeDb();
 });
 
-describe("repository", () => {
+describe.skipIf(!process.env.DATABASE_URL)("repository", () => {
   it("slugifies names with a suffix", () => {
     const slug = slugify("Treasury Bill Fund!");
     expect(slug).toMatch(/^treasury-bill-fund-[a-z0-9]{5}$/);

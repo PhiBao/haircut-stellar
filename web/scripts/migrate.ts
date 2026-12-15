@@ -3,7 +3,11 @@ import { resolve } from "node:path";
 import postgres from "postgres";
 
 async function main() {
-  process.loadEnvFile(new URL("../.env.local", import.meta.url).pathname);
+  try {
+    process.loadEnvFile(new URL("../.env.local", import.meta.url).pathname);
+  } catch {
+    // CI provides DATABASE_URL directly
+  }
   const url = process.env.DATABASE_URL;
   if (!url) throw new Error("DATABASE_URL is not set");
 

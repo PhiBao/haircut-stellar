@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { poolAction, type PoolAction } from "@/lib/chain/pool-write";
+import { clientKey, rateLimit } from "@/lib/rate-limit";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -8,6 +9,11 @@ export const maxDuration = 90;
 const ACTIONS: PoolAction[] = ["deposit", "borrow", "repay", "withdraw"];
 
 export async function POST(req: Request) {
+  const limit = rateLimit(`pool:${clientKey(req)}`, 30, 60 * 60 * 1000);
+  if (!limit.ok) {
+    return NextResponse.json({ error: "too many transactions", retryAfter: limit.retryAfter }, { status: 429 });
+  }
+
   let body: { action?: string; amount?: string; asset?: string } = {};
   try {
     body = (await req.json()) as { action?: string; amount?: string; asset?: string };
