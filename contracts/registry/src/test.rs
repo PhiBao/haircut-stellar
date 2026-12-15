@@ -5,6 +5,7 @@ use soroban_sdk::{
 };
 
 fn setup(env: &Env) -> (RegistryClient<'_>, Address, Address, Address, Address) {
+    env.mock_all_auths();
     let admin = Address::generate(env);
     let resolver = Address::generate(env);
     let treasury = Address::generate(env);

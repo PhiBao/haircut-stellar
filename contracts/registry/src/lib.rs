@@ -136,6 +136,7 @@ impl Registry {
         if env.storage().instance().has(&DataKey::Config) {
             return Err(Error::AlreadyInitialized);
         }
+        admin.require_auth();
         if min_stake <= 0 {
             return Err(Error::InvalidAmount);
         }
