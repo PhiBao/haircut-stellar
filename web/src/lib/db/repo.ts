@@ -222,6 +222,15 @@ export async function getAttestationSafe(id: number): Promise<AttestationRow | n
   }
 }
 
+export async function latestAttestationForAsset(assetId: string): Promise<AttestationRow | null> {
+  const sql = getDb();
+  const rows = await sql<AttestationRow[]>`
+    select * from attestations where asset_id = ${assetId} order by id desc limit 1
+  `;
+  const row = rows[0];
+  return row ? { ...row, id: Number(row.id) } : null;
+}
+
 export async function listAttestations(): Promise<AttestationRow[]> {
   const sql = getDb();
   return sql<AttestationRow[]>`select * from attestations order by created_at desc limit 50`;

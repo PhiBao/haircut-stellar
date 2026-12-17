@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { listAttestationsWithAssets } from "@/lib/db/repo";
-import { readLatest, readReputation } from "@/lib/chain/registry";
+import { readAttestation, readReputation } from "@/lib/chain/registry";
 import { getConfig } from "@/lib/config";
 import { Stamp, type StampStatus } from "@/components/stamp";
 import { formatBps, formatDate, formatUsd, formatTusd, shortAddress } from "@/lib/format";
@@ -29,7 +29,7 @@ export default async function RegistryPage({
   const enriched = await Promise.all(
     rows.slice(0, 20).map(async (r) => ({
       ...r,
-      chain: await readLatest(r.sac_address).catch(() => null),
+      chain: await readAttestation(BigInt(r.id)).catch(() => null),
     })),
   );
 

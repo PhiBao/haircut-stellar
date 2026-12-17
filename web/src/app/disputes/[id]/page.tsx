@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getAssetById, getAttestation, getDisputeByAttestation } from "@/lib/db/repo";
-import { readLatest } from "@/lib/chain/registry";
+import { readAttestation, readLatest } from "@/lib/chain/registry";
 import { ChallengeForm } from "@/components/challenge-form";
 import { ResolvePanel } from "@/components/resolve-panel";
 import { Stamp, type StampStatus } from "@/components/stamp";
@@ -28,11 +28,12 @@ export default async function DisputePage({ params }: { params: Promise<{ id: st
   if (!asset) notFound();
 
   const [chain, dispute] = await Promise.all([
-    readLatest(asset.sac_address).catch(() => null),
+    readAttestation(BigInt(attestationId)).catch(() => null),
     getDisputeByAttestation(attestationId).catch(() => null),
   ]);
 
-  const status = chain ? stampFor(chain.status, chain.expiresAt) : "stale";
+  const effectiveChain = chain ?? (await readLatest(asset.sac_address).catch(() => null));
+  const status = effectiveChain ? stampFor(effectiveChain.status, effectiveChain.expiresAt) : "stale";
   const explorer = (path: string) => `${IDS.explorerBase}/${path}`;
 
   return (
@@ -50,11 +51,11 @@ export default async function DisputePage({ params }: { params: Promise<{ id: st
           <tbody>
             <tr>
               <th scope="row">Liquidation value</th>
-              <td className="mono">{chain ? formatUsd(chain.liquidationValue) : "—"}</td>
+              <td className="mono">{effectiveChain ? formatUsd(effectiveChain.liquidationValue) : "—"}</td>
             </tr>
             <tr>
               <th scope="row">Max LTV</th>
-              <td className="mono">{chain ? formatBps(chain.maxLtvBps) : "—"}</td>
+              <td className="mono">{effectiveChain ? formatBps(effectiveChain.maxLtvBps) : "—"}</td>
             </tr>
             <tr>
               <th scope="row">Stake at issue</th>
@@ -62,11 +63,11 @@ export default async function DisputePage({ params }: { params: Promise<{ id: st
             </tr>
             <tr>
               <th scope="row">Stake now</th>
-              <td className="mono">{chain ? formatTusd(chain.stake) : "—"}</td>
+              <td className="mono">{effectiveChain ? formatTusd(effectiveChain.stake) : "—"}</td>
             </tr>
             <tr>
               <th scope="row">Expires</th>
-              <td className="mono">{chain ? formatDate(chain.expiresAt) : "—"}</td>
+              <td className="mono">{effectiveChain ? formatDate(effectiveChain.expiresAt) : "—"}</td>
             </tr>
             <tr>
               <th scope="row">Report</th>

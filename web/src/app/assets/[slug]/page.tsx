@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
-import { getAssetBySlug, getAttestation, latestRun, listDocuments } from "@/lib/db/repo";
-import { readLatest, STATUS } from "@/lib/chain/registry";
+import { getAssetBySlug, getAttestation, latestAttestationForAsset, latestRun, listDocuments } from "@/lib/db/repo";
+import { readAttestation, readLatest, STATUS } from "@/lib/chain/registry";
 import type { ReportPayload } from "@/lib/underwriting/run";
 import { MemoHeader } from "@/components/memo-header";
 import { HaircutFigure } from "@/components/haircut-figure";
@@ -28,8 +28,10 @@ export default async function AssetPage({ params }: { params: Promise<{ slug: st
   const asset = await getAssetBySlug(slug).catch(() => null);
   if (!asset) notFound();
 
+  const dbAtt = await latestAttestationForAsset(asset.id).catch(() => null);
+  const byId = dbAtt ? await readAttestation(BigInt(dbAtt.id)).catch(() => null) : null;
   const [att, run, docs] = await Promise.all([
-    readLatest(asset.sac_address).catch(() => null),
+    Promise.resolve(byId ?? readLatest(asset.sac_address).catch(() => null)),
     latestRun(asset.id).catch(() => null),
     listDocuments(asset.id).catch(() => []),
   ]);

@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { getAttestation, getAssetById, createDispute, getDispute } from "@/lib/db/repo";
 import { sha256Hex } from "@/lib/crypto/hash";
 import { disputeOnChain } from "@/lib/chain/dispute";
+import { ensureAttestationRow } from "@/lib/chain/ensure-attestation";
 import { getConfig } from "@/lib/config";
 import { clientKey, rateLimit } from "@/lib/rate-limit";
 
@@ -50,6 +51,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
   const asset = await getAssetById(row.asset_id).catch(() => null);
   if (!asset) return NextResponse.json({ error: "asset not found" }, { status: 404 });
 
+  await ensureAttestationRow(BigInt(attestationId)).catch(() => null);
   const evidenceHash = sha256Hex(evidence);
   const bond = 1_000_000_000n;
 

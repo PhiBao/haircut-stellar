@@ -7,3 +7,4 @@ allowBuilds:
 
 overrides:
   next>postcss: 8.5.23
+  "@stellar/freighter-api>semver": "7.8.6"

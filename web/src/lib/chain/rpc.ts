@@ -68,7 +68,9 @@ export async function simulateRead<T>(contractId: string, method: string, args: 
   return scValToNative(retval) as T;
 }
 
-export async function submitSignedXdr(signedXdr: string): Promise<{ hash: string; ledger?: number }> {
+export async function submitSignedXdr(
+  signedXdr: string,
+): Promise<{ hash: string; ledger?: number; returnValue?: unknown }> {
   const cfg = getConfig();
   const s = getServer();
   const tx = new Transaction(signedXdr, networkPassphrase(cfg.STELLAR_NETWORK));
@@ -76,10 +78,16 @@ export async function submitSignedXdr(signedXdr: string): Promise<{ hash: string
   if (sent.status !== "PENDING") {
     throw new Error(`submission failed: ${sent.status}`);
   }
-  for (let i = 0; i < 20; i++) {
+  for (let i = 0; i < 25; i++) {
     await new Promise((r) => setTimeout(r, 1000));
     const res = await s.getTransaction(sent.hash);
-    if (res.status === "SUCCESS") return { hash: sent.hash, ledger: res.ledger };
+    if (res.status === "SUCCESS") {
+      return {
+        hash: sent.hash,
+        ledger: res.ledger,
+        returnValue: res.returnValue ? scValToNative(res.returnValue) : undefined,
+      };
+    }
     if (res.status === "FAILED") throw new Error(`transaction failed: ${sent.hash}`);
   }
   throw new Error(`transaction not confirmed: ${sent.hash}`);

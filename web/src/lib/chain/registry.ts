@@ -94,6 +94,17 @@ export function registryId(): string {
   return getConfig().REGISTRY_CONTRACT_ID;
 }
 
+export async function readAttestation(id: bigint): Promise<Attestation | null> {
+  const cid = registryId();
+  if (!cid) return null;
+  try {
+    const raw = await simulateRead<NativeAttestation>(cid, "get", [nativeToScVal(id, { type: "u64" })]);
+    return toAttestation(raw);
+  } catch {
+    return null;
+  }
+}
+
 export async function readLatest(asset: string): Promise<Attestation | null> {
   const id = registryId();
   if (!id || !asset) return null;
