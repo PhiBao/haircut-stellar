@@ -63,7 +63,7 @@ Status: **ready for founder review. Nothing has been submitted.**
 
 ## Known issues
 
-1. **Resolver centralisation** — single key; disclosed.
+1. **Resolver key custody** — 2-of-2 multisig, both keys held by this deployment; disclosed in the README trust model.
 2. **Demo pool is not a market** — no liquidation auction; disclosed.
 3. **Seeded memos are fixtures** — labelled in the app (`MODEL fixture (seed)`) and in the seed script.
 4. **Challenge and borrow demos sign with seeded accounts** — the contracts accept any account; wallet signing is not wired into the UI.

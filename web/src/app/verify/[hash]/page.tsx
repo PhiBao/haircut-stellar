@@ -7,6 +7,8 @@ import type { ReportPayload } from "@/lib/underwriting/run";
 import { Stamp, type StampStatus } from "@/components/stamp";
 import { formatBps, formatDate, formatUsd, shortAddress } from "@/lib/format";
 import { IDS } from "@/lib/contracts/ids";
+import { RecomputePanel } from "@/components/recompute-panel";
+import { canonicalHash } from "@/lib/crypto/hash";
 
 export const dynamic = "force-dynamic";
 
@@ -144,6 +146,13 @@ export default async function VerifyPage({ params }: { params: Promise<{ hash: s
             ))}
           </tbody>
         </table>
+      </div>
+
+      <div className="sheet" style={{ padding: 28 }}>
+        <RecomputePanel payload={payload} expectedHash={run.payload_hash} />
+        <p className="footnote" style={{ marginTop: 16 }}>
+          server check: {canonicalHash(payload) === run.payload_hash ? "canonical hash matches the stored payload hash" : "MISMATCH — server payload does not hash to the stored value"}
+        </p>
       </div>
 
       <p className="mono muted no-print" style={{ fontSize: 11 }}>

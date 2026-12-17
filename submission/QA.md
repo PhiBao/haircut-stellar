@@ -16,7 +16,7 @@ This event has no sponsor tracks or partner prizes. The only ecosystem dependenc
 
 ### What breaks first at scale, or what is the biggest known weakness?
 
-The resolver. It is a single key, so a compromised or captured resolver can settle disputes incorrectly. That is disclosed in the README. The path is a bonded resolver panel with delayed resolution and appeal. The second weakness is the underwriter's capital: stake limits how much risk can be written until third-party underwriters join.
+The resolver. Resolution now requires two distinct keys (a 2-of-2 multisig), so no single key can uphold or slash. Both keys are still held by this deployment, which is key separation rather than institutional independence; that is disclosed in the README trust model. The path is a bonded resolver panel with delayed resolution and appeal. The second weakness is the underwriter's capital: stake limits how much risk can be written until third-party underwriters join.
 
 ### Why you?
 
@@ -28,7 +28,7 @@ Onboard one issuer and one lending pool, publish a public accuracy record, then 
 
 ### Can't an AI just make up a number?
 
-It can, which is why the number is bounded and accountable. Deterministic clamps bound the haircut and the LTV, on-chain facts constrain the inputs, the underwriter stakes USDC, anyone can challenge with a bond, and a wrong judgment is slashed. The product sells accountable judgment, not truth.
+It can, which is why the number is bounded and accountable. Deterministic clamps bound the haircut and the LTV, on-chain facts constrain the inputs, the underwriter stakes tUSDC (a self-issued test dollar), anyone can challenge with a bond, and a wrong judgment is slashed. The product sells accountable judgment, not truth.
 
 ### Who accepts it?
 

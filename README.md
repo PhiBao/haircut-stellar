@@ -2,7 +2,7 @@
 
 **We tell you what a tokenized asset is really worth when you have to sell it — and we stake money on the answer.**
 
-Haircut is a risk oracle for tokenized real-world assets on Stellar. It publishes a **liquidation-adjusted value** and a **max LTV** for assets that have no market, stakes USDC on the number, and lets anyone challenge it. Lending contracts read the same attestation.
+Haircut is a risk oracle for tokenized real-world assets on Stellar. It publishes a **liquidation-adjusted value** and a **max LTV** for assets that have no market, stakes tUSDC (a self-issued test dollar, labelled everywhere) on the number, and lets anyone challenge it. Lending contracts read the same attestation.
 
 **Live app:** https://haircut-stellar.vercel.app
 
@@ -32,7 +32,7 @@ Haircut is the missing risk layer: an independent, liquidation-adjusted valuatio
 
 1. **Read the terms.** The engine extracts the offering documents and reads the issuer controls on-chain: auth-required, revocable, clawback, authorised holders, 30-day transfer volume.
 2. **Write a memo.** An LLM produces a typed report: reference NAV, liquidation value, haircut, max LTV, confidence, risk factors and a rationale. Deterministic clamps bound every number; the model proposes, the code decides.
-3. **Stake the number.** The underwriter signs `attest` and stakes USDC. The attestation is stored in the registry with an expiry and a payload hash.
+3. **Stake the number.** The underwriter signs `attest` and stakes tUSDC. The attestation is stored in the registry with an expiry and a payload hash.
 4. **Consume it.** The demo pool calls `get_lending_params`; the registry fails closed if the attestation is missing, stale, disputed or slashed.
 5. **Challenge it.** Anyone can call `dispute` with a bond before expiry. The resolver calls `resolve`; the losing side is slashed 50/50 to the winner and the treasury; the underwriter's public record updates.
 
@@ -70,7 +70,7 @@ Event: **Stellar Hacks: Full Orbit** (DoraHacks, deadline 2026-12-29 20:00 UTC).
 
 ## Provenance
 
-- **Built during the submission period** (opened 2026-12-14 16:00 UTC). No prior project code, designs or interface definitions were used.
+- **Built during the submission period** (opened 2026-12-14 16:00 UTC). No prior project code, designs or interface definitions were used. The build ran as one intensive session on 2026-12-15 (23 task-sized commits; the first commit is mostly `pnpm-lock.yaml`, which is why it is large).
 - **AI tools** were used for research, planning, code generation, review and documentation. The planning artifacts are in `~/common/discovery/stellar-hacks-full-orbit/` (outside the repo). The product's own AI component is an LLM call through an OpenAI-compatible endpoint (NEAR AI), configured by `LLM_*` env vars.
 - **Libraries:** Next.js 15, React 19, Tailwind CSS 4, `@stellar/stellar-sdk`, `postgres`, `unpdf`, `zod`, Vitest; Rust `soroban-sdk` 30.0.0.
 - **Seeded fixtures:** the two demo memos are labelled fixtures; the on-chain attestations, disputes, resolutions and borrows are real testnet transactions.
@@ -147,13 +147,28 @@ bash ../scripts/deploy-contracts.sh
 | Liquidation auction | **Not implemented** (non-goal; see limitations) |
 | Mainnet | **Not deployed** |
 
+## Trust model
+
+Who can do what, and what is actually enforced:
+
+| Role | Who | Enforcement |
+|---|---|---|
+| Underwriter | Server key (`UNDERWRITER_SECRET`) | Stakes tUSDC per attestation; accuracy is public |
+| Challenger | Anyone | Contract exposes `dispute`; the app offers wallet signing or a labelled demo account |
+| Resolver | 2-of-2 multisig account (two distinct keys, both required) | `resolve` needs both signatures; neither key alone can uphold or slash |
+| Borrower | Anyone | Pool reads the registry and fails closed on stale/disputed/slashed |
+| Stake token | tUSDC, issued by the demo admin | Self-issued test dollar — the slash is demonstrated mechanically, not by real economic value |
+
+The honest summary: the contracts enforce the mechanism for any independent actor; this deployment runs the underwriter and both resolver keys. Separating key custody (handing one resolver key to an independent operator) requires no code change.
+
 ## Security and reliability
 
 See `docs/security-review.md` for the full review. Highlights: constant-time admin token, per-IP rate limits, upload caps and PDF validation, AES-256-GCM at rest, prompt-injection handling with schema validation and deterministic clamps, checked arithmetic and fail-closed reads in both contracts, one dispute per attestation, and no double resolution. `pnpm audit --prod` reports no known vulnerabilities.
 
 ## Limitations
 
-- **The resolver is a single key.** It is trusted in this MVP. The path is a bonded resolver panel with delayed resolution.
+- **The resolver is a 2-of-2 multisig, but both keys are held by this deployment.** One key alone cannot resolve. True independence needs one key held by a different operator; the path is a bonded resolver panel with delayed resolution.
+- **The stake is tUSDC, a self-issued test dollar.** Slashing is demonstrated mechanically on testnet; it is not real economic value.
 - **The demo pool is not a lending market.** It has no liquidation auction; it exists to prove that a contract consumes the attestation and enforces LTV.
 - **The seeded memos are fixtures.** The live underwriting path is real but the two seeded assets use stored reports so judges can see the flow without spending LLM tokens.
 - **The challenge and borrow demos sign with seeded accounts.** The contracts accept any account; wallet signing is not wired into the UI.

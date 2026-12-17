@@ -14,7 +14,7 @@ Date: 2026-12-15. Scope: `contracts/registry`, `contracts/demo_pool`, the Next.j
 | Upload handling | Pass — 10MB cap, PDF magic check, text extraction, encrypted at rest |
 | Prompt injection | Pass — documents treated as data, output schema-validated and clamped |
 | Secrets | Pass — server-only env, no secrets in client bundles or the repo |
-| Residual risks | Resolver centralisation, demo-signed flows, LLM judgment, testnet only |
+| Residual risks | Resolver key custody (2-of-2, both keys in this deployment), demo-signed fallback flows, LLM judgment, testnet only |
 
 ## Findings
 
@@ -43,7 +43,7 @@ Asset creation 10/hour/IP, underwriting 5/hour/IP, pool actions 30/hour/IP, disp
 - **Replay / double actions:** `resolve` only accepts a `Disputed` attestation; a resolved dispute cannot be resolved again; `withdraw` only works once, after expiry, and sets `Withdrawn`; `dispute` is one per attestation.
 - **Fail closed:** `get_lending_params` errors on missing, stale (expiry or max freshness), disputed, slashed and withdrawn attestations. The pool maps any registry error to `NoAttestation`.
 - **TTL:** instance and persistent entries are extended on every write.
-- **Known limitation:** the resolver is a single key. A compromised resolver can resolve disputes incorrectly. This is disclosed in the README; the path is a bonded panel with delayed resolution.
+- **Known limitation:** the resolver is a 2-of-2 multisig account (master weight 1 + co-resolver weight 1, threshold 2), so neither key alone can uphold or slash. Both keys are held by this deployment, so this is key separation rather than institutional independence. Disclosed in the README trust model; the path is a bonded panel with delayed resolution.
 
 ## API review
 
@@ -58,8 +58,8 @@ Asset creation 10/hour/IP, underwriting 5/hour/IP, pool actions 30/hour/IP, disp
 
 ## Residual risks
 
-1. **Resolver centralisation** — disclosed; MVP only.
-2. **Demo-signed flows** — the challenge and borrow demos sign with seeded accounts so a judge can complete them without a wallet. The contracts accept any account; the README states this.
+1. **Resolver key custody** — disclosed; MVP only.
+2. **Demo-signed flows (fallback)** — the challenge and borrow demos can sign with seeded accounts so a judge can complete them without a wallet. A Freighter wallet path (build unsigned, sign in wallet, validated submit) is implemented and primary when a wallet is connected. The README states this.
 3. **LLM judgment** — economically secured, not proven correct. The product sells accountable judgment, not truth.
 4. **Testnet only** — no audit, no legal wrapper, no real funds.
 5. **Document confidentiality** — encrypted at rest with a server-held key; a server compromise exposes documents. No client-side encryption in MVP.

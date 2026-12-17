@@ -16,13 +16,13 @@ Haircut is a risk oracle for tokenized real-world assets on Stellar. It answers 
 
 **The gap.** Stellar holds $3.56B of tokenized RWAs, but only about 0.1% is used as lending collateral. Roughly 83% has no on-chain market, and issuer controls (freeze, clawback, approval-gated transfers) make liquidation unsafe. NAV oracles publish book value; nobody publishes recovery value. Lenders therefore refuse the asset or only accept freely transferable wrappers.
 
-**How it works.** The issuer submits the asset and its offering documents. The engine reads the terms with an LLM and checks the issuer controls on-chain: auth-required, revocable, clawback, authorised holders, 30-day transfer volume. It publishes a **liquidation-adjusted value**, a **max LTV**, confidence, risk factors and a rationale, then **stakes USDC** on the attestation in a Soroban registry. Any lending contract can read it. A demo pool does, and refuses anything stale, disputed or slashed. **Anyone can challenge** with a bond; a resolver settles; the losing side is slashed and the underwriter's public accuracy record updates.
+**How it works.** The issuer submits the asset and its offering documents. The engine reads the terms with an LLM and checks the issuer controls on-chain: auth-required, revocable, clawback, authorised holders, 30-day transfer volume. It publishes a **liquidation-adjusted value**, a **max LTV**, confidence, risk factors and a rationale, then **stakes tUSDC** (a self-issued test dollar) on the attestation in a Soroban registry. Any lending contract can read it. A demo pool does, and refuses anything stale, disputed or slashed. **Anyone can challenge** with a bond; a resolver settles; the losing side is slashed and the underwriter's public accuracy record updates.
 
 **What is real.** Both contracts are deployed on Stellar testnet. The attestation, the collateral deposit, the borrow, two challenges (one rejected, one upheld) and the slash are real transactions with public explorer links. The two seeded memos are labelled fixtures; the live underwriting path is real.
 
 **Why it is new for Stellar.** Liqvid publishes contractual NAV, Alien consumes market price feeds, Apro aggregates market data. None underwrites illiquid assets or prices recovery, and none makes an AI judgment slashable.
 
-**What is honest.** The resolver is a single key in this MVP. The demo pool is not a lending market. The challenge and borrow demos sign with seeded accounts. No audit, testnet only. All disclosed in the README.
+**What is honest.** The resolver is a 2-of-2 multisig, but both keys are held by this deployment. The demo pool is not a lending market. The challenge and borrow demos sign with seeded accounts. No audit, testnet only. All disclosed in the README.
 
 Built during the Stellar Hacks: Full Orbit submission period. This event has no tracks and no partner prizes.
 
@@ -85,7 +85,7 @@ PhiBao (solo builder).
 
 ## Known limitations (also in the README)
 
-1. Resolver is a single key.
+1. Resolver is a 2-of-2 multisig; both keys held by this deployment (key separation, not yet institutional independence).
 2. The demo pool is not a lending market and has no liquidation auction.
 3. Seeded memos are labelled fixtures.
 4. Challenge and borrow demos sign with seeded accounts.
