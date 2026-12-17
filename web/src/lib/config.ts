@@ -16,6 +16,8 @@ const envSchema = z.object({
   UNDERWRITER_SECRET: z.string().default(""),
   RESOLVER_PUBLIC: z.string().default(""),
   RESOLVER_SECRET: z.string().default(""),
+  CO_RESOLVER_PUBLIC: z.string().default(""),
+  CO_RESOLVER_SECRET: z.string().default(""),
   ISSUER_SECRET: z.string().default(""),
   DEMO_USER_PUBLIC: z.string().default(""),
   DEMO_USER_SECRET: z.string().default(""),

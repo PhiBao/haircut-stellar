@@ -9,6 +9,9 @@ export async function resolveOnChain(
   const cfg = getConfig();
   if (!cfg.REGISTRY_CONTRACT_ID) throw new Error("REGISTRY_CONTRACT_ID is not configured");
   if (!cfg.RESOLVER_SECRET || !cfg.RESOLVER_PUBLIC) throw new Error("resolver is not configured");
+  if (!cfg.CO_RESOLVER_SECRET) {
+    throw new Error("co-resolver key is not configured (resolution requires 2-of-2)");
+  }
 
   const server = getServer();
   const source = await server.getAccount(cfg.RESOLVER_PUBLIC);
@@ -30,6 +33,7 @@ export async function resolveOnChain(
 
   const prepared = await server.prepareTransaction(tx);
   prepared.sign(Keypair.fromSecret(cfg.RESOLVER_SECRET));
+  prepared.sign(Keypair.fromSecret(cfg.CO_RESOLVER_SECRET));
   const sent = await server.sendTransaction(prepared);
   if (sent.status !== "PENDING") throw new Error(`resolve submission failed: ${sent.status}`);
 

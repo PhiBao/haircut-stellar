@@ -28,6 +28,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
   } catch {
     body = {};
   }
+  await ensureAttestationRow(BigInt(attestationId)).catch(() => null);
   const evidence = (body.evidence ?? "").trim();
   if (evidence.length < 20) {
     return NextResponse.json({ error: "evidence must be at least 20 characters" }, { status: 400 });
