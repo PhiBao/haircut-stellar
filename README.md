@@ -123,7 +123,7 @@ Environment variables (names only; never commit values):
 Tests and build:
 
 ```bash
-pnpm test                 # Vitest (29 tests) + cargo test (30 tests)
+pnpm test                 # Vitest (35 tests) + cargo test (30 tests)
 pnpm --dir web build
 ```
 

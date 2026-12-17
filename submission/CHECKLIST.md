@@ -45,7 +45,7 @@ Status: **ready for founder review. Nothing has been submitted.**
 | §14 engineering quality | **Pass** | Typed client, small modules, no ORM magic, checked contract math |
 | §15 MVP quality | **Pass** | Full core loop; fixtures labelled; failures handled |
 | §16 security | **Pass** | `docs/security-review.md`; clean audit; rate limits; admin auth |
-| §17 tests | **Pass** | 29 TS + 30 Rust tests; CI workflow |
+| §17 tests | **Pass** | 35 TS + 30 Rust tests; CI workflow (green on latest commit) |
 | §18 observability | **Partial** | `/api/health`, `/api/health/llm`, Vercel logs; no metrics/tracing |
 | §19 build process | **Pass** | Deployed early; incremental commits |
 | §21 completion standard | **Pass** | Core workflow, failures, proof, security, README, demo, rules |
@@ -73,7 +73,7 @@ Status: **ready for founder review. Nothing has been submitted.**
 ## Final check
 
 - [x] `pnpm --dir web build` passes
-- [x] `pnpm --dir web test` passes (29)
+- [x] `pnpm --dir web test` passes (35)
 - [x] `cargo test --manifest-path contracts/Cargo.toml` passes (30)
 - [x] `pnpm audit --prod` reports no known vulnerabilities
 - [x] Live judge path verified in a browser

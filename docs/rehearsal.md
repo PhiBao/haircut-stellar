@@ -57,6 +57,19 @@ The seed reads the live testnet attestations and writes labelled fixture memos, 
 3. **The first production underwrite failed with a transient `fetch failed`**; the retry path and the LLM health probe were added, and the next run succeeded. `GET /api/health/llm` now reports endpoint reachability.
 4. **The permissioned classic asset could not be held by a contract with `AUTH_REQUIRED`**; we kept `AUTH_REVOCABLE | AUTH_CLAWBACK_ENABLED`, which preserves the issuer-control risk the product prices. Documented in `docs/deployments.md`.
 
+## Post-review hardening (2026-12-17)
+
+After an AI-judge-style review of the product, four weaknesses were closed and re-verified live:
+
+| Weakness | Fix | Evidence |
+|---|---|---|
+| Challenge/borrow signed only by seeded server accounts | Freighter wallet path: build unsigned server-side, sign in wallet, submit with server-side validation of source/contract/function/args | build + submit endpoints exercised end-to-end (wallet-signed dispute on attestation #4, resolved) |
+| Resolver was one key | Resolver account converted to a true 2-of-2 multisig (master weight 1 + co-resolver weight 1, threshold 2) | resolve tx with both signatures: https://stellar.expert/explorer/testnet/tx/af1345c3a2dc5d03b6b970bdad75bd98b7178f523eb44de12312c933b050e4bc |
+| Stake labelled "USDC" but issued by the team | Every user-facing amount is labelled tUSDC (self-issued test dollar); trust model documented in the README | README *Trust model* |
+| Proof page required trusting the server | Client-side SHA-256 recomputation of the canonical payload, plus a server-side check | `/verify/<hash>` on the live app |
+
+Note: both resolver keys are still held by this deployment. That is key separation, not institutional independence, and the README says so.
+
 ## Known gaps at Gate 3
 
 - The DoraHacks submission form is behind a login; the exact field list could not be read logged out. `submission/SUBMISSION.md` provides the content for the standard BUIDL fields and flags this as a founder confirmation step.
