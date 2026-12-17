@@ -3,7 +3,7 @@ import { listAttestationsWithAssets } from "@/lib/db/repo";
 import { readLatest, readReputation } from "@/lib/chain/registry";
 import { getConfig } from "@/lib/config";
 import { Stamp, type StampStatus } from "@/components/stamp";
-import { formatBps, formatDate, formatUsd, shortAddress } from "@/lib/format";
+import { formatBps, formatDate, formatUsd, formatTusd, shortAddress } from "@/lib/format";
 
 export const dynamic = "force-dynamic";
 
@@ -74,7 +74,7 @@ export default async function RegistryPage({
             </tr>
             <tr>
               <th scope="row">Stake locked</th>
-              <td className="mono">{reputation ? formatUsd(reputation.stakeLocked) : "—"}</td>
+              <td className="mono">{reputation ? formatTusd(reputation.stakeLocked) : "—"}</td>
             </tr>
           </tbody>
         </table>
@@ -118,7 +118,7 @@ export default async function RegistryPage({
                   <td className="mono">{r.chain ? formatUsd(r.chain.liquidationValue) : "—"}</td>
                   <td className="mono">{r.chain ? formatBps(r.chain.maxLtvBps) : "—"}</td>
                   <td className="mono">
-                    {r.chain ? formatUsd(r.chain.stake) : formatUsd(BigInt(r.stake_amount))}
+                    {r.chain ? formatTusd(r.chain.stake) : formatTusd(BigInt(r.stake_amount))}
                   </td>
                   <td>
                     <Stamp status={st} />

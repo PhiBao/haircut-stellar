@@ -1,5 +1,5 @@
 import { Stamp, type StampStatus } from "./stamp";
-import { formatDate, formatUsd } from "@/lib/format";
+import { formatDate, formatTusd } from "@/lib/format";
 
 export function MemoHeader({
   name,
@@ -24,7 +24,7 @@ export function MemoHeader({
           {name}
         </h1>
         <div className="mono muted" style={{ fontSize: 13, marginTop: 6 }}>
-          {issuer ?? "issuer not recorded"} · issued {formatDate(issuedAt)} · stake {formatUsd(stake)}
+          {issuer ?? "issuer not recorded"} · issued {formatDate(issuedAt)} · stake {formatTusd(stake)}
         </div>
       </div>
       <div className="memo-stamp">

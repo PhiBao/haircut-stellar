@@ -1,0 +1,32 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 777 >>
+stream
+BT /F1 11 Tf 60 740 Td (PROSPECTUS EXCERPT - TREASURY BILL FUND SYNTHETIC) Tj 0 -18 Td (The Fund is a money market fund seeking a stable net asset value of $1.00 per unit.) Tj 0 -18 Td (It invests at least 99.5% of assets in short-dated U.S. Treasury bills and repo.) Tj 0 -18 Td (Units are offered to eligible professional investors who complete onboarding.) Tj 0 -18 Td (The issuer may freeze balances and recover tokens where required by law.) Tj 0 -18 Td (Redemptions are processed daily before 14:00 UTC, subject to a liquidity gate.) Tj 0 -18 Td (Transfers require the issuer to approve the receiving address.) Tj 0 -18 Td (The Fund charges an expense ratio of 0.15% per year.) Tj 0 -18 Td (This document is synthetic and used only to test the underwriting engine.) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000001069 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+1139
+%%EOF

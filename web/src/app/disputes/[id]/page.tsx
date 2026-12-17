@@ -5,7 +5,7 @@ import { readLatest } from "@/lib/chain/registry";
 import { ChallengeForm } from "@/components/challenge-form";
 import { ResolvePanel } from "@/components/resolve-panel";
 import { Stamp, type StampStatus } from "@/components/stamp";
-import { formatBps, formatDate, formatUsd, shortAddress } from "@/lib/format";
+import { formatBps, formatDate, formatTusd, formatUsd, shortAddress } from "@/lib/format";
 import { IDS } from "@/lib/contracts/ids";
 
 export const dynamic = "force-dynamic";
@@ -57,8 +57,12 @@ export default async function DisputePage({ params }: { params: Promise<{ id: st
               <td className="mono">{chain ? formatBps(chain.maxLtvBps) : "—"}</td>
             </tr>
             <tr>
-              <th scope="row">Underwriter stake</th>
-              <td className="mono">{chain ? formatUsd(chain.stake) : "—"}</td>
+              <th scope="row">Stake at issue</th>
+              <td className="mono">{formatTusd(BigInt(row.stake_amount))}</td>
+            </tr>
+            <tr>
+              <th scope="row">Stake now</th>
+              <td className="mono">{chain ? formatTusd(chain.stake) : "—"}</td>
             </tr>
             <tr>
               <th scope="row">Expires</th>
@@ -88,7 +92,7 @@ export default async function DisputePage({ params }: { params: Promise<{ id: st
                 </tr>
                 <tr>
                   <th scope="row">Bond</th>
-                  <td className="mono">{formatUsd(BigInt(dispute.bond))}</td>
+                  <td className="mono">{formatTusd(BigInt(dispute.bond))}</td>
                 </tr>
                 <tr>
                   <th scope="row">Status</th>
@@ -123,9 +127,22 @@ export default async function DisputePage({ params }: { params: Promise<{ id: st
             </div>
           ) : (
             <div className="callout">
-              {dispute.status === "upheld"
-                ? "Challenge upheld. The underwriter's stake was slashed and the attestation is unusable."
-                : "Challenge rejected. The attestation stands and the challenger's bond was split."}
+              {dispute.status === "upheld" ? (
+                <>
+                  Challenge upheld. The underwriter&apos;s stake was slashed:{" "}
+                  {formatTusd(BigInt(row.stake_amount) / 2n)} to the challenger,{" "}
+                  {formatTusd(BigInt(row.stake_amount) - BigInt(row.stake_amount) / 2n)} to the
+                  treasury, and the {formatTusd(BigInt(dispute.bond))} bond returned to the
+                  challenger. The attestation is unusable.
+                </>
+              ) : (
+                <>
+                  Challenge rejected. The attestation stands. The challenger&apos;s{" "}
+                  {formatTusd(BigInt(dispute.bond))} bond was split:{" "}
+                  {formatTusd(BigInt(dispute.bond) / 2n)} to the underwriter,{" "}
+                  {formatTusd(BigInt(dispute.bond) - BigInt(dispute.bond) / 2n)} to the treasury.
+                </>
+              )}
               {dispute.resolved_tx ? (
                 <>
                   {" "}

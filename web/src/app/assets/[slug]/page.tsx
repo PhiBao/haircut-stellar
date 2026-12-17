@@ -9,7 +9,7 @@ import { RiskList } from "@/components/risk-list";
 import { Rationale } from "@/components/rationale";
 import { LinkButton } from "@/components/button";
 import { Stamp, type StampStatus } from "@/components/stamp";
-import { formatBps, formatDate, formatUsd, shortAddress } from "@/lib/format";
+import { formatBps, formatDate, formatUsd, formatTusd, shortAddress } from "@/lib/format";
 import { IDS } from "@/lib/contracts/ids";
 
 export const dynamic = "force-dynamic";
@@ -91,7 +91,7 @@ export default async function AssetPage({ params }: { params: Promise<{ slug: st
       mono: true,
     },
     { label: "Attestation", value: `#${att.id.toString()}`, mono: true },
-    { label: "Stake", value: formatUsd(att.stake), mono: true },
+    { label: "Stake · tUSDC", value: formatTusd(att.stake), mono: true },
     { label: "Issued", value: formatDate(att.issuedAt) },
     { label: "Expires", value: formatDate(att.expiresAt) },
     { label: "Model", value: payload.model, mono: true },

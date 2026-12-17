@@ -9,17 +9,25 @@ import { Sheet } from "@/components/sheet";
 import { RiskList } from "@/components/risk-list";
 import { publishAttestation } from "./actions";
 import type { RawReport } from "@/lib/llm/schema";
-import { formatBps, formatUsd } from "@/lib/format";
+import { formatBps, formatUnits } from "@/lib/format";
 
-type Phase = "form" | "uploading" | "reading" | "checking" | "writing" | "ready" | "publishing" | "published";
+type Phase = "form" | "uploading" | "underwriting" | "ready" | "publishing" | "published";
 
-const STEPS: { key: Phase; label: string }[] = [
-  { key: "reading", label: "Reading documents" },
-  { key: "checking", label: "Checking issuer controls" },
-  { key: "writing", label: "Writing the memo" },
-];
+type SampleAsset = {
+  name: string;
+  issuerName: string;
+  assetCode: string;
+  assetIssuer: string;
+  sacAddress: string;
+};
 
-export function UnderwriteForm({ demoMode }: { demoMode: boolean }) {
+export function UnderwriteForm({
+  demoMode,
+  sample,
+}: {
+  demoMode: boolean;
+  sample?: SampleAsset;
+}) {
   const router = useRouter();
   const [phase, setPhase] = useState<Phase>("form");
   const [error, setError] = useState<string | null>(null);
@@ -63,8 +71,7 @@ export function UnderwriteForm({ demoMode }: { demoMode: boolean }) {
       if (!createRes.ok || !created.asset) throw new Error(created.error ?? "upload failed");
 
       setAsset(created.asset);
-      setPhase("reading");
-      const timer = setTimeout(() => setPhase("checking"), 4000);
+      setPhase("underwriting");
 
       const runRes = await fetch(`/api/assets/${created.asset.id}/underwrite`, { method: "POST" });
       const run = (await runRes.json()) as {
@@ -73,11 +80,8 @@ export function UnderwriteForm({ demoMode }: { demoMode: boolean }) {
         report?: RawReport;
         error?: string;
       };
-      clearTimeout(timer);
       if (!runRes.ok || !run.report || !run.runId) throw new Error(run.error ?? "underwriting failed");
 
-      setPhase("writing");
-      await new Promise((r) => setTimeout(r, 500));
       setRunId(run.runId);
       setPublishToken(run.publishToken ?? null);
       setReport(run.report);
@@ -85,6 +89,20 @@ export function UnderwriteForm({ demoMode }: { demoMode: boolean }) {
     } catch (err) {
       setError(err instanceof Error ? err.message : "something failed");
       setPhase("form");
+    }
+  }
+
+  async function useSample() {
+    if (!sample) return;
+    setError(null);
+    setForm({ ...sample });
+    try {
+      const res = await fetch("/sample-prospectus.pdf");
+      if (!res.ok) throw new Error("could not load the sample prospectus");
+      const blob = await res.blob();
+      setFiles([new File([blob], "sample-prospectus.pdf", { type: "application/pdf" })]);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "could not load the sample prospectus");
     }
   }
 
@@ -179,6 +197,13 @@ export function UnderwriteForm({ demoMode }: { demoMode: boolean }) {
             />
           </div>
           <FileDrop files={files} onFiles={setFiles} />
+          {sample ? (
+            <div>
+              <Button type="button" variant="ghost" onClick={useSample} disabled={busy}>
+                Fill fields and attach the sample prospectus
+              </Button>
+            </div>
+          ) : null}
           {error ? <div className="callout" role="alert">{error}</div> : null}
           <div>
             <Button type="submit" variant="primary" disabled={busy}>
@@ -188,14 +213,15 @@ export function UnderwriteForm({ demoMode }: { demoMode: boolean }) {
         </form>
       </Sheet>
 
-      {busy && phase !== "uploading" ? (
+      {busy ? (
         <div className="label" aria-live="polite">
-          {STEPS.map((s) => (
-            <div key={s.key} data-current={phase === s.key ? "true" : undefined}>
-              {phase === s.key ? "▸ " : "  "}
-              {s.label}
-            </div>
-          ))}
+          {phase === "uploading"
+            ? "Uploading documents…"
+            : phase === "underwriting"
+              ? "Underwriting — reading documents and issuer controls…"
+              : phase === "publishing"
+                ? "Publishing attestation…"
+                : "Working…"}
         </div>
       ) : null}
 
@@ -221,8 +247,8 @@ export function UnderwriteForm({ demoMode }: { demoMode: boolean }) {
                   <td>{report.confidence.toUpperCase()}</td>
                 </tr>
                 <tr>
-                  <th scope="row">Stake</th>
-                  <td className="mono">{formatUsd(500000000n)}</td>
+                  <th scope="row">Stake · tUSDC</th>
+                  <td className="mono">{formatUnits(500000000n)} tUSDC</td>
                 </tr>
               </tbody>
             </table>

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/button";
-import { formatUnits, formatUsd } from "@/lib/format";
+import { formatUnits, formatTusd } from "@/lib/format";
 
 export function BorrowForm({
   assetName,
@@ -71,19 +71,19 @@ export function BorrowForm({
             </tr>
             <tr>
               <th scope="row">Debt</th>
-              <td className="mono">{formatUsd(debt)}</td>
+              <td className="mono">{formatTusd(debt)}</td>
             </tr>
             <tr>
               <th scope="row">Max borrow</th>
-              <td className="mono">{formatUsd(maxBorrow)}</td>
+              <td className="mono">{formatTusd(maxBorrow)}</td>
             </tr>
             <tr>
               <th scope="row">Wallet TBILL</th>
               <td className="mono">{formatUnits(walletCollateral)}</td>
             </tr>
             <tr>
-              <th scope="row">Wallet test USDC</th>
-              <td className="mono">{formatUsd(walletUsdc)}</td>
+              <th scope="row">Wallet tUSDC</th>
+              <td className="mono">{formatTusd(walletUsdc)}</td>
             </tr>
           </tbody>
         </table>
@@ -104,7 +104,7 @@ export function BorrowForm({
             />
           </label>
           <label className="field">
-            <span className="field-label">USDC to borrow</span>
+            <span className="field-label">tUSDC to borrow</span>
             <input
               className="input"
               value={borrowAmount}

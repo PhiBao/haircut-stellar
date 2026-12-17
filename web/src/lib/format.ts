@@ -11,6 +11,11 @@ export function formatUsd(value: bigint, decimals = 2): string {
   return `$${formatUnits(value, decimals)}`;
 }
 
+/** Self-issued test dollar (tUSDC). Labelled everywhere so it is never confused with Circle USDC. */
+export function formatTusd(value: bigint, decimals = 2): string {
+  return `${formatUnits(value, decimals)} tUSDC`;
+}
+
 export function formatBps(bps: number): string {
   return `${(bps / 100).toFixed(1)}%`;
 }

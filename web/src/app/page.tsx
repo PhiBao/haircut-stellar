@@ -4,7 +4,7 @@ import { readLatest } from "@/lib/chain/registry";
 import { LinkButton } from "@/components/button";
 import { Sheet } from "@/components/sheet";
 import { Stamp, type StampStatus } from "@/components/stamp";
-import { formatBps, formatUsd } from "@/lib/format";
+import { formatBps, formatUsd, formatTusd } from "@/lib/format";
 
 export const dynamic = "force-dynamic";
 
@@ -60,7 +60,7 @@ export default async function Page() {
                 </Link>
               </h2>
               <div className="mono muted" style={{ fontSize: 13, marginTop: 4 }}>
-                attestation #{chain.id.toString()} · stake {formatUsd(chain.stake)} · expires{" "}
+                attestation #{chain.id.toString()} · stake {formatTusd(chain.stake)} · expires{" "}
                 {new Date(Number(chain.expiresAt) * 1000).toISOString().slice(0, 10)}
               </div>
             </div>
@@ -128,7 +128,7 @@ export default async function Page() {
             {
               n: "02",
               title: "Stake a number",
-              body: "It publishes a liquidation-adjusted value and a max LTV, and stakes USDC on the judgment. Lending contracts read the same number.",
+              body: "It publishes a liquidation-adjusted value and a max LTV, and stakes tUSDC (a self-issued test dollar) on the judgment. Lending contracts read the same number.",
             },
             {
               n: "03",
