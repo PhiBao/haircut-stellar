@@ -50,7 +50,8 @@ async function main() {
   const masterWeight = (account as unknown as { thresholds?: { master_weight?: number } }).thresholds?.master_weight;
   console.log(`resolver signers before: ${JSON.stringify(signers)} master_weight=${masterWeight}`);
   const master = signers.find((s) => s.key === resolver.publicKey());
-  if (signers.some((s) => s.key === co.publicKey()) && master?.weight === 1) {
+  const med = (account as unknown as { thresholds?: { med_threshold?: number } }).thresholds?.med_threshold;
+  if (signers.some((s) => s.key === co.publicKey()) && master?.weight === 1 && med === 2) {
     console.log("already 2-of-2 (master weight 1 + co-resolver weight 1); nothing to do");
     return;
   }
@@ -66,13 +67,15 @@ async function main() {
         // (Master weight 2 would let one key resolve alone and makes the second signature "extra".)
         masterWeight: 1,
         lowThreshold: 2,
-        mediumThreshold: 2,
+        medThreshold: 2,
         highThreshold: 2,
       }),
     )
     .setTimeout(60)
     .build();
   tx.sign(resolver);
+  // Once the account is already 2-of-2, both keys are required to change it.
+  tx.sign(co);
   await server.submitTransaction(tx);
   console.log("resolver converted to 2-of-2");
 }
