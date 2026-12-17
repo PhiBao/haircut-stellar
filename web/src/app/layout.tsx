@@ -1,28 +1,32 @@
 import type { Metadata } from "next";
-import { IBM_Plex_Mono, IBM_Plex_Sans, Newsreader } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { Nav } from "@/components/nav";
 import { StatusBar } from "@/components/status-bar";
 import { getConfig, isDemoMode } from "@/lib/config";
 
-const serif = Newsreader({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  style: ["normal", "italic"],
+// Self-hosted fonts (latin subsets, woff2) so builds never depend on fetching
+// Google Fonts at build time — judges clone and build offline-friendly.
+const serif = localFont({
+  src: [
+    { path: "./fonts/newsreader-normal-400-500.woff2", weight: "400 500", style: "normal" },
+    { path: "./fonts/newsreader-italic-400-500.woff2", weight: "400 500", style: "italic" },
+  ],
   variable: "--font-newsreader",
   display: "swap",
 });
 
-const sans = IBM_Plex_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
+const sans = localFont({
+  src: [{ path: "./fonts/plex-sans-variable.woff2", weight: "100 700", style: "normal" }],
   variable: "--font-plex-sans",
   display: "swap",
 });
 
-const mono = IBM_Plex_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
+const mono = localFont({
+  src: [
+    { path: "./fonts/plex-mono-normal-400.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/plex-mono-normal-500.woff2", weight: "500", style: "normal" },
+  ],
   variable: "--font-plex-mono",
   display: "swap",
 });
