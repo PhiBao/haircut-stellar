@@ -6,6 +6,8 @@ Haircut is a risk oracle for tokenized real-world assets on Stellar. It publishe
 
 **Live app:** https://haircut-stellar.vercel.app
 
+**Demo video (2m18s):** [`docs/demo.mp4`](docs/demo.mp4) — narrated walkthrough of the judge path: memo, live underwrite, borrow, slash, browser recomputation.
+
 **Registry contract:** [`CDAHNMGVPWDK6I3HQ6KNQDQEGNVJEWHAKZ62CQ2NLYJVKW3G2UKVDGYG`](https://stellar.expert/explorer/testnet/contract/CDAHNMGVPWDK6I3HQ6KNQDQEGNVJEWHAKZ62CQ2NLYJVKW3G2UKVDGYG)
 
 **Pool contract:** [`CCPHEQ3SUGKDVEJHZ4MWROHSMIZD7F4QBNB5FAMYDKWJ2YB7TCI3EOHC`](https://stellar.expert/explorer/testnet/contract/CCPHEQ3SUGKDVEJHZ4MWROHSMIZD7F4QBNB5FAMYDKWJ2YB7TCI3EOHC)

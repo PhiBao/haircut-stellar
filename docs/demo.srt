@@ -1,0 +1,137 @@
+1
+00:00:00,100 --> 00:00:05,049
+A fund can be worth a dollar on paper and still be useless as
+collateral.
+
+2
+00:00:05,000 --> 00:00:08,281
+Haircut answers the lender's real question.
+
+3
+00:00:08,281 --> 00:00:11,939
+What would this asset actually sell for, today?
+
+4
+00:00:12,549 --> 00:00:17,082
+Stellar holds more than five billion dollars in tokenized funds.
+
+5
+00:00:17,033 --> 00:00:20,925
+Less than a tenth of one percent of that backs any loan.
+
+6
+00:00:20,925 --> 00:00:27,162
+Most of these assets cannot be sold on any market, and the issuer can
+freeze or claw tokens back.
+
+7
+00:00:27,162 --> 00:00:31,199
+A book value does not tell a lender what they would recover.
+
+8
+00:00:31,820 --> 00:00:35,271
+This is a live memo for a treasury bill fund.
+
+9
+00:00:35,222 --> 00:00:37,708
+The fund says one dollar.
+
+10
+00:00:37,708 --> 00:00:44,010
+Haircut says ninety-two cents after a forced sale, and it will advance
+at most fifty cents against it.
+
+11
+00:00:44,010 --> 00:00:49,753
+Fifty dollars of its own money sits behind that number, on chain,
+where anyone can check it.
+
+12
+00:00:50,369 --> 00:00:53,326
+Now watch it work on a fresh asset.
+
+13
+00:00:53,276 --> 00:00:56,180
+We attach a sample prospectus.
+
+14
+00:00:56,180 --> 00:00:58,654
+Then we press underwrite.
+
+15
+00:00:58,654 --> 00:01:05,412
+The engine reads the terms, checks what the issuer can actually do to
+the token, and writes the memo you see here.
+
+16
+00:01:05,412 --> 00:01:08,030
+Nothing has been published yet.
+
+17
+00:01:08,030 --> 00:01:11,649
+The stake goes on only when a human publishes it.
+
+18
+00:01:12,249 --> 00:01:15,454
+A lending pool reads that memo on chain.
+
+19
+00:01:15,404 --> 00:01:23,255
+It sizes the loan against the forced sale value, not the book value,
+and it refuses the loan when the memo is stale or disputed.
+
+20
+00:01:23,255 --> 00:01:25,456
+This borrow is real.
+
+21
+00:01:25,456 --> 00:01:30,651
+It settles on Stellar testnet in seconds, and the position updates on
+screen.
+
+22
+00:01:31,279 --> 00:01:34,119
+A wrong number does not stay wrong.
+
+23
+00:01:34,069 --> 00:01:37,767
+Anyone can challenge an attestation with a bond.
+
+24
+00:01:37,767 --> 00:01:45,085
+In this earlier case the challenge succeeded, the stake was slashed,
+and the money split between the challenger and the treasury.
+
+25
+00:01:45,085 --> 00:01:48,913
+The memo is stamped slashed, and no pool may use it.
+
+26
+00:01:49,539 --> 00:01:52,432
+You do not have to trust our server.
+
+27
+00:01:52,382 --> 00:01:58,683
+Open the proof page, recompute the hash in your browser, and compare
+it with the value stored on chain.
+
+28
+00:01:58,683 --> 00:02:02,825
+Match means the memo on screen is the memo that was attested.
+
+29
+00:02:03,429 --> 00:02:05,123
+Haircut.
+
+30
+00:02:05,073 --> 00:02:09,657
+The number a lender can actually lend against, with money behind it.
+
+31
+00:02:09,657 --> 00:02:13,068
+Live at haircut-stellar dot vercel dot app.
+
+32
+00:02:13,068 --> 00:02:16,896
+Source on GitHub, PhiBao slash haircut-stellar.
+
