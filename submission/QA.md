@@ -16,7 +16,7 @@ This event has no sponsor tracks or partner prizes. The only ecosystem dependenc
 
 ### What breaks first at scale, or what is the biggest known weakness?
 
-The resolver. Resolution now requires two distinct keys (a 2-of-2 multisig), so no single key can uphold or slash. Both keys are still held by this deployment, which is key separation rather than institutional independence; that is disclosed in the README trust model. The path is a bonded resolver panel with delayed resolution and appeal. The second weakness is the underwriter's capital: stake limits how much risk can be written until third-party underwriters join.
+The resolver. Resolution now requires two distinct keys (a 2-of-2 multisig), so no single key can uphold or slash. Both keys are currently held by this deployment (with a founder-custody copy of the co-resolver key outside the server), which is key separation rather than full institutional independence; that is disclosed in the README trust model. The path is a bonded resolver panel with delayed resolution and appeal. The second weakness is the underwriter's capital: stake limits how much risk can be written until third-party underwriters join.
 
 ### Why you?
 

@@ -159,7 +159,7 @@ Who can do what, and what is actually enforced:
 | Borrower | Anyone | Pool reads the registry and fails closed on stale/disputed/slashed |
 | Stake token | tUSDC, issued by the demo admin | Self-issued test dollar — the slash is demonstrated mechanically, not by real economic value |
 
-The honest summary: the contracts enforce the mechanism for any independent actor; this deployment runs the underwriter and both resolver keys. Separating key custody (handing one resolver key to an independent operator) requires no code change.
+The honest summary: the contracts enforce the mechanism for any independent actor; this deployment runs the underwriter and holds two resolver keys. A founder-held copy of the co-resolver key exists outside the server (operator custody); removing `CO_RESOLVER_SECRET` from the server env makes the operator's signature mandatory for every resolution, with no code change. The operator path is documented in `docs/security-review.md`.
 
 ## Security and reliability
 
@@ -167,8 +167,8 @@ See `docs/security-review.md` for the full review. Highlights: constant-time adm
 
 ## Limitations
 
-- **The resolver is a 2-of-2 multisig, but both keys are held by this deployment.** One key alone cannot resolve. True independence needs one key held by a different operator; the path is a bonded resolver panel with delayed resolution.
-- **The stake is tUSDC, a self-issued test dollar.** Slashing is demonstrated mechanically on testnet; it is not real economic value.
+- **The resolver is a 2-of-2 multisig; both keys are currently held by this deployment** (one also copied to founder custody outside the server). One key alone cannot resolve. Full independence is achieved by removing the co-resolver key from the server env — the operator then co-signs resolutions with the Stellar CLI; the path beyond that is a bonded resolver panel with delayed resolution.
+- **The stake is tUSDC, a self-issued test dollar.** Slashing is demonstrated mechanically on testnet; it is not real economic value. (Circle testnet USDC was evaluated: the public faucet issues 20 per request with a 2-hour limit per asset/network, too slowly to fund the demo roles, so the labelled test token was kept.)
 - **The demo pool is not a lending market.** It has no liquidation auction; it exists to prove that a contract consumes the attestation and enforces LTV.
 - **The seeded memos are fixtures.** The live underwriting path is real but the two seeded assets use stored reports so judges can see the flow without spending LLM tokens.
 - **The challenge and borrow demos sign with seeded accounts.** The contracts accept any account; wallet signing is not wired into the UI.
