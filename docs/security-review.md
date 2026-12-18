@@ -43,7 +43,7 @@ Asset creation 10/hour/IP, underwriting 5/hour/IP, pool actions 30/hour/IP, disp
 - **Replay / double actions:** `resolve` only accepts a `Disputed` attestation; a resolved dispute cannot be resolved again; `withdraw` only works once, after expiry, and sets `Withdrawn`; `dispute` is one per attestation.
 - **Fail closed:** `get_lending_params` errors on missing, stale (expiry or max freshness), disputed, slashed and withdrawn attestations. The pool maps any registry error to `NoAttestation`.
 - **TTL:** instance and persistent entries are extended on every write.
-- **Known limitation:** the resolver is a 2-of-2 multisig account (master weight 1 + co-resolver weight 1, threshold 2), so neither key alone can uphold or slash. Both keys are held by this deployment, so this is key separation rather than institutional independence. Disclosed in the README trust model; the path is a bonded panel with delayed resolution.
+- **Known limitation:** the resolver is a 2-of-2 multisig account (master weight 1 + co-resolver weight 1, threshold 2), so neither key alone can uphold or slash. Both keys are currently held by this deployment (the co-resolver key is also copied to founder custody outside the server, mode 0600). Removing `CO_RESOLVER_SECRET` from the server env makes the operator's signature mandatory for every resolution — the operator co-signs with the Stellar CLI. That is the independence path; beyond it lies a bonded panel with delayed resolution. Disclosed in the README trust model.
 
 ## API review
 
