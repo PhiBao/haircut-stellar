@@ -1,4 +1,4 @@
-# Form fields — Haircut
+# Form fields - Haircut
 
 Paste-ready copy for the DoraHacks BUIDL form. Logo: `docs/logo.png`.
 
