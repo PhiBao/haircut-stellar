@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { listAttestationsWithAssets } from "@/lib/db/repo";
-import { readLatest } from "@/lib/chain/registry";
+import { readAttestation } from "@/lib/chain/registry";
 import { LinkButton } from "@/components/button";
 import { Sheet } from "@/components/sheet";
 import { Stamp, type StampStatus } from "@/components/stamp";
@@ -18,9 +18,9 @@ function stampFor(status: number, expiresAt: bigint): StampStatus {
 export default async function Page() {
   const attestations = await listAttestationsWithAssets().catch(() => []);
   let first = attestations[0] ?? null;
-  let chain = first ? await readLatest(first.sac_address).catch(() => null) : null;
+  let chain = first ? await readAttestation(BigInt(first.id)).catch(() => null) : null;
   for (const candidate of attestations.slice(0, 6)) {
-    const c = await readLatest(candidate.sac_address).catch(() => null);
+    const c = await readAttestation(BigInt(candidate.id)).catch(() => null);
     if (c && c.status === 0 && Number(c.expiresAt) * 1000 > Date.now()) {
       first = candidate;
       chain = c;
